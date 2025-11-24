@@ -1,0 +1,507 @@
+/* ========================= */
+/* RESET GENERAL */
+/* ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar {
+  background: #111827;
+  color: white;
+  padding: 14px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-inner {
+  display: flex;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.navbar-inner a:hover {
+  color: #60a5fa;
+}
+
+/* ========================= */
+/* CONTENIDO GENERAL */
+/* ========================= */
+
+.main {
+  padding: 32px;
+}
+
+/* ========================= */
+/* HOME / HERO */
+/* ========================= */
+
+.home {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+}
+
+.hero-text {
+  flex: 2;
+}
+
+.badge {
+  background: #e5e7eb;
+  color: #374151;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  margin: 8px 0;
+}
+
+.hero-subtitle {
+  color: #4b5563;
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button-primary {
+  background: #111827;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 18px;
+  border: none;
+}
+
+.button-primary:hover {
+  background: #1f2937;
+}
+
+.button-ghost {
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+
+.button-ghost:hover {
+  background: #e5e7eb;
+}
+
+/* ========================= */
+/* TARJETAS */
+/* ========================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+/* ========================= */
+/* CHAT DERE.IA */
+/* ========================= */
+
+.chat-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 16px;
+  height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.chat-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* Caja del chat */
+.chat-box {
+  flex: 1;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  margin-top: 16px;
+  display: flex;
+  padding: 12px;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Lista de mensajes */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px;
+}
+
+/* Mensaje general */
+.chat-message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+/* Mensaje del usuario */
+.chat-message-user {
+  align-self: flex-end;
+  background: #111827;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Mensaje de Dere.IA */
+.chat-message-bot {
+  align-self: flex-start;
+  background: white;
+  color: #111827;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #d1d5db;
+}
+
+/* Input */
+.chat-input-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 8px 4px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #111827;
+}
+
+.chat-send-btn {
+  background: #111827;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chat-send-btn:hover {
+  background: #1f2937;
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+}
+/* ====== DETALLES VISUALES DEL CHAT (AVATARES, BURBUJAS) ====== */
+
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.chat-row-bot {
+  justify-content: flex-start;
+}
+
+.chat-row-user {
+  justify-content: flex-end;
+}
+
+/* Avatar redondo a la izquierda/derecha */
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 6px;
+  flex-shrink: 0;
+  color: #f9fafb;
+}
+
+.chat-avatar-bot {
+  background: #111827; /* Dere.IA */
+}
+
+.chat-avatar-user {
+  background: #1f2937; /* Tú (JB) */
+}
+
+/* Burbujas (añadido encima de los estilos que ya tenías) */
+.chat-bubble {
+  border-radius: 16px;
+  padding: 10px 14px;
+  max-width: 75%;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.chat-bubble-bot {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+.chat-bubble-user {
+  background: #111827;
+  color: #f9fafb;
+}
+/* ====== CHAT DERE.IA ====== */
+
+.chat-page {
+  max-width: 900px;
+  margin: 0 auto;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header h1 {
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+}
+
+.chat-header p {
+  margin-top: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Caja general */
+.chat-box {
+  flex: 1;
+  background: #e5e7eb;
+  border-radius: 16px;
+  border: 1px solid #d1d5db;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* CONTENEDOR DE MENSAJES */
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Mensaje base */
+.chat-message {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+/* BOT */
+.chat-message-bot {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 2px solid #dbeafe;
+  color: #1e3a8a;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* USUARIO */
+.chat-message-user {
+  align-self: flex-end;
+  background: #111827;
+  color: #f9fafb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Input inferior */
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+.chat-input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #111827;
+}
+
+.chat-send-btn {
+  background: #111827;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.chat-send-btn:hover {
+  background: #1f2937;
+}
+/* ====== COLORES VIVOS PARA EL INICIO ====== */
+
+.hero-colored {
+  background: radial-gradient(circle at top left, #e0f2fe 0, #eef2ff 45%, #fef9c3 100%);
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+}
+
+.badge-hot {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.hero-highlight {
+  color: #1d4ed8;
+}
+
+.hero-keyword {
+  color: #0f766e;
+}
+
+/* Botón principal con glow */
+.button-glow {
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.button-glow:hover {
+  box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Botón ghost más colorido */
+.button-ghost-colored {
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+
+.button-ghost-colored:hover {
+  background: #dbeafe;
+}
+
+/* Mini cards laterales con degradado */
+.mini-card-gradient {
+  background: linear-gradient(135deg, #fef3c7, #fee2e2);
+  border: none;
+}
+
+.mini-card-gradient-green {
+  background: linear-gradient(135deg, #dcfce7, #e0f2fe);
+  border: none;
+}
+
+/* Tags de colores fuertes */
+.mini-tag-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.mini-tag-green {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+/* Cards de la parte de abajo con borde de color */
+.card-colored {
+  border-top: 3px solid #1d4ed8;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-colored::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(16,185,129,0.08));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.card-colored:hover::before {
+  opacity: 1;
+}
